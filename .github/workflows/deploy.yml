@@ -1,4 +1,4 @@
-
+```yaml
 name: Deploy Portfolio to GitHub Pages
 
 on:
@@ -28,9 +28,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build portfolio
         run: npm run build

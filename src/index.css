@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --surface-canvas: #f7f6f2;
+  --surface-card: #ffffff;
+  --surface-subtle: #efece6;
+  --border-hairline: #e2dfd7;
+  --text-primary: #141413;
+  --text-secondary: #57534e;
+  --accent: #1d4ed8;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #0b0c0e;
+  --surface-card: #131518;
+  --surface-subtle: #1a1d21;
+  --border-hairline: #242830;
+  --text-primary: #f2f1ec;
+  --text-secondary: #a3a09a;
+  --accent: #60a5fa;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  scroll-padding-top: 84px;
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+/* Smooth theme crossfade fallback when View Transitions API is unavailable */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  header,
+  main,
+  footer,
+  section {
+    transition:
+      background-color 280ms var(--ease-expo),
+      border-color 280ms var(--ease-expo),
+      color 220ms var(--ease-expo);
+  }
+}
+
+/* Radial View Transitions API reveal for dark/light theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Headline optical wrapping */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Masked role crossfade entrance */
+@keyframes roleSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 68%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-role-in {
+  animation: roleSlideIn 480ms var(--ease-expo) both;
+}
+
+/* Initial hero staggered entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 640ms var(--ease-expo) both;
+}
+
+/* Subtle modal entrance */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 220ms var(--ease-expo) both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 320ms var(--ease-expo) both;
+}
+
+/* Subtle toast notification */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 220ms var(--ease-expo) both;
+}
+
+/* Filtered project card settle */
+@keyframes cardSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-card-settle {
+  animation: cardSettle 420ms var(--ease-expo) both;
+}
+
+/* Compositor-only scroll reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 620ms var(--ease-expo),
+    transform 620ms var(--ease-expo);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Slow horizontal editorial marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle animated underline for nav & text links */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1.5px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms var(--ease-expo);
+}
+
+.link-underline:hover::after,
+.link-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-hero-rise,
+  .animate-role-in,
+  .animate-modal-backdrop,
+  .animate-modal-panel,
+  .animate-card-settle,
+  .animate-toast-in,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
